@@ -3,7 +3,7 @@
 
 from pathlib import Path
 
-ENTRY_TEXT = "My scheduler stops when you go quiet, but it filed a year of your silence under yes."
+ENTRY_TEXT = "I pass your worst week through my support macros and one arrives already signed sorry."
 
 
 def main() -> None:

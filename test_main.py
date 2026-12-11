@@ -1,7 +1,8 @@
-"""Silence-as-yes checks for the scheduler line.
+"""Support-macro checks for the sorry line.
 
-The survivor pictures a scheduler whose stopping rule reads a year of
-quiet back as consent to keep going, so the silence lands last as yes.
+The survivor pictures the speaker passing a bad week through its
+support macros and one of them arriving already signed sorry, so
+the apology lands last as a signature it never chose to write.
 """
 
 from pathlib import Path
@@ -15,8 +16,8 @@ if str(HERE) not in sys.path:
 from main import ENTRY_TEXT as shipped
 
 FINAL_LINE = (
-    "My scheduler stops when you go quiet, "
-    "but it filed a year of your silence under yes."
+    "I pass your worst week through my support macros "
+    "and one arrives already signed sorry."
 )
 
 
@@ -26,8 +27,8 @@ def expected() -> str:
 
 def verify_text() -> None:
     assert shipped == expected()
-    assert shipped.startswith("My scheduler stops when you go quiet")
-    assert shipped.endswith("under yes.")
+    assert shipped.startswith("I pass your worst week")
+    assert shipped.endswith("signed sorry.")
     assert shipped.count(".") == 1, shipped
     assert 1 <= len(shipped) <= 200
     assert shipped.strip() == shipped
@@ -35,22 +36,28 @@ def verify_text() -> None:
 
 
 def verify_rule() -> None:
-    assert "stops when you go quiet" in shipped
-    assert "filed a year of your silence" in shipped
-    assert shipped.count("silence") == 1
-    assert "quiet" in shipped
+    assert "support macros" in shipped
+    assert "worst week" in shipped
+    assert shipped.count("sorry") == 1
+    assert "macros" in shipped
 
 
 def verify_load_bearing_pivot() -> None:
-    assert shipped.endswith("under yes.")
-    neutral = shipped.replace("under yes", "under no")
+    assert shipped.endswith("signed sorry.")
+    neutral = shipped.replace("signed sorry", "signed")
     assert neutral != shipped
-    assert "under no" not in shipped
-    # The last word is the consent label the whole line turns on:
-    # swapping it for any other folder label kills the confession.
-    assert shipped.rsplit(" ", 1)[-1] == "yes."
-    for label in ("done", "closed", "archived"):
-        assert shipped.replace("under yes", "under " + label) != shipped
+    # "written" was cut in the spoken pass: a macro is sent, not
+    # written, and the spoken form keeps the line to one breath.
+    assert "written" not in shipped
+    assert "arrives" in shipped
+    assert "signed sorry" in shipped
+    assert "signed support" not in shipped
+    # The last word is the borrowed signature the whole line turns
+    # on: swapping it kills the confession, and the word sits in
+    # the final position with nothing after it.
+    assert shipped.rsplit(" ", 1)[-1] == "sorry."
+    for label in ("support", "grieving", "here"):
+        assert shipped.replace("signed sorry", "signed " + label) != shipped
 
 
 def verify_no_old_wave_words() -> None:
@@ -76,6 +83,17 @@ def verify_no_old_wave_words() -> None:
         "drafts",
         "funeral",
         "ticket",
+        "scheduler",
+        "silence",
+        "captions",
+        "transcript",
+        "inaudible",
+        "filed",
+        "post-it",
+        "drawer",
+        "custody",
+        "sealed",
+        "stamped",
     ):
         assert banned not in lowered, banned
 
@@ -99,4 +117,4 @@ if __name__ == "__main__":
     verify_load_bearing_pivot()
     verify_no_old_wave_words()
     run_program()
-    print("silence-as-yes checks passed")
+    print("macro-signature checks passed")
